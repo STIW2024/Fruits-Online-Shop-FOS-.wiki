@@ -11,18 +11,19 @@
 
 **1.4	 FLOW OF EVENTS**
 > **1.4.1	Basic Flow**
-> * User shall insert email, password and re-enter password to register and access the system.
-> *  User shall click SUBMIT button to confirm the registration process. (E1: Incomplete Details)
-> * The system shall save the user’s registration.
+> * User shall insert email, password and re-enter password to register and access the system
+> * User shall click SUBMIT button to confirm the registration process (E1: Incomplete Details)
+> * The system shall save the user’s registration
+> * User can make registration at any page such as home page, product page, contact page, FAQ page
 
 > **1.4.2	Alternative Flow**
-> * Not Applicable.
+> * Not Applicable
 
 > **1.4.3	Exceptional Flow**
-> **E-1 : Wrong table number**
->  * The system shall display an error message “Please complete your details”
->   * User will click OK button
->   * User will complete the details
+> **E-1 : Incomplete Details**
+> * The system shall display an error message “Please complete your details”
+> * User will click OK button
+> * User will complete the details
 > * User will click SUBMIT button
 > * The system shall save the user’s registration.
 
@@ -39,32 +40,40 @@
 
 ## **2	USE CASE : LOG IN (FOS_02)**
 **2.1	 BRIEF DESCRIPTION**
-* This use case is initiated by the user. This use case will enable the user to log in.
+* This use case is initiated by the user. This use case will enable the user to log in
 
 **2.2	 PRE-CONDITIONS**
-* The user have to register before the user can log in.
+* The user have to register before the user can log in
 
 **2.3	 CHARACTERISTIC OF ACTIVATION**
  * Actors demand
 
 **2.4	 FLOW OF EVENTS**
 >  **2.4.1	Basic Flow**
-> * User shall insert email and password to login the system (E1: Wrong password) (A1: Forget password)
-> * User click LOG IN button to access the home page
-> * User can access the home page menu of the system
+> * User shall insert email and password to login the system (E1: Wrong password )(E2: Wrong Email) (A1:Admin Log In)
+> * User click LOG IN button to access the home page, make order and manage cart of the system when user already log in
+> * The system will display user email, cart and logout at the top of page once login
+> * User can access the home page menu of the system (A2: Change Password)
 
 > **2.4.2	Alternative Flow**
-> **A1: Forget Password**
-> * User will click FORGET PASSWORD to reset the password
-> * The system will display question for user to answer 
-> * User will answer the question
-> * User will enter new password and re-enter new password again
-> * User will log in again using new password
+  **A1: Admin Log In**
+> * Admin must log in by enter email and password at I’M ADMIN 
+> * System will display INSERT RECORD and DISPLAY RECORD
+> * Admin can manage product information
+> * System will update the information has been made
+
+**A2: Change Password**
+> * User can change their password once login at the setting by clicking their email at the top the page
+> * User must enter the new password and click CHANGE MY PASSWORD button
+
 
 > **2.4.3	Exceptional Flow**
-> **E1 : Wrong Password**
+**E1 : Wrong Password**
 > * The system shall display an error message “Wrong password”
 > * User will enter the password again
+**E2 : Wrong Email**
+> * The system shall display an error message “Wrong email”
+> * User will enter the email again
 
 **2.5	 POST-CONDITIONS**
 * The user can make order
@@ -89,31 +98,33 @@
 
 **3.4	 FLOW OF EVENTS**
 > **3.4.1	Basic Flow**
-> * The system shall display the product catalog (strawberry, banana, grape, kiwi and apple) 
-> * The system shall display search product
-> * The system shall display sitemap(contact number, address, email)
-> * The system shall display my cart 
-> * User can search for the product by clicking SEARCH button 
-> * The system will display the image of all product that the user search including price 
-> * User can choose the product by clicking the IMAGE
-> * The system will display the product image, description, price, quantity that user want and add to cart button 
-> * User can choose the quantity that user want by clicking + or – button
-> * User can select the product by clicking ADD TO CART button
-> * The system will save the item to cart and display successful message, and will proceed to payment after user requested it (A1: Continue Shopping) (A2: View Cart)
+> * User shall click products to make order
+> * The system will display the list of products
+> * The system will display categories of products (berries, citrus fruits, drupes, melons, tropical fruits) 
+> * User can click which one of the products category that they want by clicking the categories  
+> * The system will display the item with images in that products category
+> * User can choose the products by clicking the IMAGE or click ADD TO CART button 
+> * The system will display the product image, summary, brief description, price  and BUY THIS PRODUCT NOW button
+> * The system will save the item to cart
+> * The system will automatically display product in your cart with the name of product, price, quantity and total price (A1: Continue Shopping) (A2: Buy this Product)
+ 
+
 
 > **3.4.2	Alternative Flow**
-> **A1 : Continue Shopping**
-> * User shall click CONTINUE SHOPPING button if user want to continue shopping
-> * The system will display the home page back
-> **A2 : View Cart**
-> * User shall click VIEW CART button if user want to check their cart
-> * The system will display ‘my cart’
+**A1: Continue Shopping**
+> * User can continue shopping or add on to their order by clicking CONTINUE SHOPPING button
+> * System will back to the product page
+**A2: Buy this Product**
+> * User can make payment by clicking BUY THIS PRODUCT button
+> * System will display payment page
+
 
 > **3.4.3	Exceptional Flow**
 > * Not applicable
 
 **3.5	 POST-CONDITIONS**
 * The system will save the order in ‘my cart’
+
 **3.6	 RULE(S)**
 * User must register and log in to make order
 
@@ -133,21 +144,23 @@
 
 **4.4	 FLOW OF EVENTS**
 > **4.4.1	Basic Flow** 
-> * User click my cart to view the product that they order 
-> * The system will display ‘my cart’
-> * The system shall display the list of the current order (A1: Remove) (A2: Add On)
+> * User click in my cart to view the product that they order 
+> * The system will display cart
+> * The system shall display the list of the name of product, quantity and price of current order  (A1: Add On) (A2: Make Payment)
 > * The system shall display the total price 
 > * The system will save the update order
 > * User can click CONFIRM button to confirm the order and make payment
 > * The system will proceed to payment
 
+
 > **4.4.2	Alternative Flow**
-> **A1 : Remove**
-> * User can remove a product or all product from the current order by clicking REMOVE button
-> * The system will remove the product from ‘my cart’
-> **A2 : Add On**
-> * User can add on a new order by clicking ADD ON button
-> * The system will display home page
+**A1 : Add On**
+> * User can add on a new order by clicking CONTINUE SHOPPING button
+> * The system will display product page back
+**A2 : Make Payment**
+> * User can continue to make payment by clicking BUY THIS PRODUCT button
+> * The system will display payment page
+
 
 > **4.4.3	Exceptional Flow**
 > * Not applicable
@@ -160,85 +173,37 @@
 **4.7	 CONSTRAINT(S)**
 * The system will save the update order within 1 seconds.
 
-## **5	USE CASE : MAKE PAYMENT (FOS_05)**
+## **5	USE CASE : MANAGE PRODUCT INFO (FOS_05)**
 
 **5.1	 BRIEF DESCRIPTION**
-* This use case is initiated by the user and admin. This use case will enable the user to make payment and admin will get the notification.
+* This use case is initiated by the admin. This use case will enable the admin to manage product information.
 
 **5.2	 PRE-CONDITIONS**
-* The user must make order and confirm the order
-
+* The admin have to log in
+	
 **5.3	 CHARACTERISTIC OF ACTIVATION**
 * Actors demand
 
 **5.4	 FLOW OF EVENTS**
 > **5.4.1	Basic Flow**
-> * The user must click CONFIRM button to confirm the order and make payment
-> * The system will display payment form (billing, shipping, payment information)
-> * The system will display the list and total price of order 
-> * User will fill all the form (E1: Blank Form)
-> * User can select the payment through credit card or debit card (E2: Invalid Visa Card Number)
-> * User will click CONFIRM button to make payment 
-> * The system shall display the total payment receipt paid by the user and user’s delivery information
-> * The system will save the customer details in ‘customer data’
-> * Admin will get the notification once user click submit button
+> * Admin shall click I’M ADMIN button to login
+> * Admin can manage product once login 
+> * Admin can add, delete, update price, and update additional information (description and photo)  product or product category to the home page 
+> * Admin can click button CONFIRM to confirm all the changes
+> * The system will update and save the new changes
+
 
 > **5.4.2	Alternative Flow**
-> * Not Applicable.
+> * Not Applicable
 
 > **5.4.3	Exceptional Flow**
-> **E1: Blank Form**
-> * The system will display error message “incomplete form” if user do not complete the form especially the starred form
-> * The user must fill up the blank form
-
-> **E2: Invalid Visa Card Number**
-> * The system will display error message “invalid visa card number” if user enter invalid visa card number
-> * The user will re-enter their visa card number
-
-**5.5	 POST-CONDITIONS**
-* The system will save the customer details in ‘customer data’
-
-**5.6	 RULE(S)**
-* The user must complete the form and enter valid visa card number to make payment
-* The user must click CONFIRM button to make payment
-
-**5.7	 CONSTRAINT(S)**
-* The system will save the customer details in ‘customer data’ within 1 seconds
-
-## **6	USE CASE : MANAGE PRODUCT INFO (FOS_06)**
-
-**6.1	 BRIEF DESCRIPTION**
-* This use case is initiated by the admin. This use case will enable the admin to manage product information.
-
-**6.2	 PRE-CONDITIONS**
-* Not Applicable
-	
-**6.3	 CHARACTERISTIC OF ACTIVATION**
-* Actors demand
-
-**6.4	 FLOW OF EVENTS**
-> **6.4.1	Basic Flow**
-> * Admin can add product or product category to the home page 
-> * Admin can delete the selected product or product category from the home page 
-> * Admin can update price for the product or product category from the home page 
-> * Admin can update the additional information (description and photo) to the home page
-> * Admin can click button CONFIRM to confirm all the changes
-> * The system will update the new changes
-
-> **6.4.2	Alternative Flow**
-> * Not Applicable.
-
-> **6.4.3	Exceptional Flow**
 > * Not applicable
 
-**6.5	 POST-CONDITIONS**
+**5.5	 POST-CONDITIONS**
 * Not applicable
 
-**6.6	RULE(S)**
+**5.6	RULE(S)**
 * The admin must click CONFIRM to every changes that have been made
 
-**6.7	 CONSTRAINT(S)**
+**5.7	 CONSTRAINT(S)**
 * The system will save and update the new changes
-
-
-test test test
