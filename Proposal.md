@@ -28,8 +28,8 @@
 1.	Reliability – The mean time to failure should be at least 3 month
 2.	Availability – The system shall be available 24 hours per day
 3.	Security – The system shall connected to a secured database
--	The system shall have different types of users and each user has limited access which can register once only
--	User can only view, make orders and list of orders
+                 - The system shall have different types of users and each user has limited access which can register once only
+                 - User can only view, make orders and list of orders
 
 **REFERENCES :**
 1.	https://www.plant-world-seeds.com/ 
