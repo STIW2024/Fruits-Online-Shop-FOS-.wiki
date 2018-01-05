@@ -22,8 +22,7 @@
 2.	Log In
 3.	Make Order
 4.	Manage Order
-5.	Make Payment
-6.	Manage Product Information
+5.	Manage Product Information
 
 **NON FUNCTIONAL :**
 1.	Reliability – The mean time to failure should be at least 3 month
