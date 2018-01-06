@@ -1,0 +1,1 @@
+[click here](https://github.com/STIW2024/Fruits-Online-Shop-FOS-/blob/94374628ce6b7914ade6109077191bc194fcf4d4/Admin%20user%20%20se%20pdf.pdf)
